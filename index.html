@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your Little Garden ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#5b3a52;--rose:#d9738f;--blush:#f8d5dd;--lav:#d9ccf0;--peach:#ffd9c2;--sage:#a9c3a6;--cream:#fff8f1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.7 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--cream),var(--blush) 25%,var(--lav) 50%,var(--cream) 70%,var(--peach));overflow-x:hidden}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;font-size:clamp(2rem,7vw,3.6rem)}
+em,.it{font:italic 500 1.35rem "Cormorant Garamond",Georgia,serif}
+section{min-height:70vh;padding:72px 20px;max-width:980px;margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+button{font:600 1rem Nunito,sans-serif;color:var(--ink);border:1px solid #fff;border-radius:99px;padding:13px 26px;background:linear-gradient(135deg,#fff,var(--blush));box-shadow:0 8px 24px #d9738f40;cursor:pointer;transition:transform .25s,box-shadow .25s}
+button:hover{transform:translateY(-3px);box-shadow:0 12px 30px #d9738f66}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.glass{background:#ffffff80;border:1px solid #fff;border-radius:26px;backdrop-filter:blur(8px);box-shadow:0 14px 40px #8a5a7a22}
+#open{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 65%,#fff,var(--blush) 50%,var(--lav));transition:opacity 1.2s,transform 1.2s,visibility 1.2s;min-height:0;max-width:none;overflow:auto;justify-content:safe center}
+#open.gone{opacity:0;transform:scale(1.15);visibility:hidden}
+.row{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.row svg{width:clamp(56px,14vw,100px);animation:sway 5s ease-in-out infinite alternate;transform-origin:bottom}
+.row svg:nth-child(even){animation-delay:-2.5s}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -12px}}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));width:100%}
+.cards p{padding:30px 22px}
+.rv{opacity:0;transform:translateY(24px) scale(.96);transition:.8s}
+.rv.in{opacity:1;transform:none}
+.env{width:min(340px,100%);cursor:pointer;background:none;border:0;box-shadow:none;padding:0;border-radius:20px}
+#letter{display:none;font:500 1.35rem/1.45 Caveat,cursive;text-align:left;padding:34px 28px;max-width:560px;background:#fffdf8;border-radius:12px;box-shadow:0 14px 40px #8a5a7a33}
+#letter.on{display:block;animation:rise 1s}
+#letter p{margin-bottom:14px}
+@keyframes rise{from{opacity:0;translate:0 60px}}
+#garden{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:640px}
+#garden button{background:none;border:0;box-shadow:none;padding:4px;border-radius:20px}
+#garden svg{width:100%;max-width:150px;scale:.75;transition:scale .6s cubic-bezier(.3,1.8,.5,1)}
+#garden .in svg{scale:.9}
+#garden button:hover svg,#garden .bloom svg{scale:1.08}
+.msg{min-height:3.4em;max-width:460px}
+.fly{position:fixed;pointer-events:none;z-index:5;border-radius:80% 0 80% 0}
+.p{top:-20px;animation:fall linear forwards}
+@keyframes fall{to{translate:12vw 110vh;rotate:540deg}}
+.b{width:28px;animation:wander 18s ease-in-out infinite alternate}
+@keyframes wander{33%{translate:30vw -18vh}66%{translate:55vw 12vh}100%{translate:75vw -8vh}}
+.b path{animation:flap .5s ease-in-out infinite alternate;transform-origin:20px 20px}
+@keyframes flap{to{transform:scaleX(.35)}}
+.glow{width:6px;height:6px;background:#fff3b0;box-shadow:0 0 12px 4px #ffe27a;border-radius:50%;animation:float 3s ease-in-out infinite}
+#player{position:fixed;z-index:10;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:420px;margin:auto;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:.8rem}
+#player button{padding:8px 14px;min-width:78px}
+#player div{flex:1;min-width:0}
+progress{width:100%;height:5px;accent-color:var(--rose);display:block}
+input{width:64px;accent-color:var(--rose)}
+#viz{display:flex;gap:2px;height:18px;align-items:flex-end}
+#viz i{width:3px;height:100%;background:var(--rose);scale:1 .2;transform-origin:bottom}
+.playing #viz i{animation:viz .7s ease-in-out infinite alternate}
+@keyframes viz{to{scale:1 1}}
+footer{height:110px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.fly{display:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="teddy" viewBox="0 0 200 220">
+<g fill="#c99a75"><circle cx="55" cy="40" r="25"/><circle cx="145" cy="40" r="25"/><ellipse cx="100" cy="160" rx="58" ry="52"/><ellipse cx="52" cy="200" rx="28" ry="19"/><ellipse cx="148" cy="200" rx="28" ry="19"/><circle cx="100" cy="76" r="58"/></g>
+<g fill="#f3d5bd"><circle cx="55" cy="40" r="12"/><circle cx="145" cy="40" r="12"/><ellipse cx="100" cy="97" rx="28" ry="22"/><ellipse cx="100" cy="170" rx="34" ry="32"/></g>
+<g fill="#4a2e36"><circle cx="78" cy="72" r="6"/><circle cx="122" cy="72" r="6"/><ellipse cx="100" cy="88" rx="9" ry="6"/></g>
+<path d="M90 102q10 9 20 0M100 93v12" fill="none" stroke="#4a2e36" stroke-width="3" stroke-linecap="round"/>
+<g fill="#f2a7ba"><circle cx="66" cy="94" r="8" opacity=".6"/><circle cx="134" cy="94" r="8" opacity=".6"/><path d="M100 132l-28-12v26zm0 0l28-12v26z"/><circle cx="100" cy="133" r="8"/></g>
+<path d="M135 196q-5-30 8-55" stroke="#7fa37c" stroke-width="5" fill="none"/>
+<circle cx="145" cy="135" r="20" fill="#e88aa3"/><path d="M135 133q10-14 20 0q-9 13-15 3q5-8 10-2" fill="none" stroke="#b9506e" stroke-width="3"/>
+<ellipse cx="128" cy="163" rx="24" ry="15" fill="#c99a75" transform="rotate(-25 128 163)"/><ellipse cx="62" cy="155" rx="18" ry="30" fill="#c99a75" transform="rotate(30 62 155)"/>
+</symbol>
+</svg>
+
+<section id="open">
+<div class="row" data-f="0,1,2,3,4"></div>
+<h1>Hey, Sunshine ♡</h1>
+<em>Someone made a little place just for you.</em>
+<p>No expectations. No worries. Just a little warmth whenever you need it.</p>
+<button id="enter">Open Your Little Garden ♡</button>
+</section>
+
+<main>
+<section>
+<h1>Even on the hardest days, you deserve the softest flowers.</h1>
+<p>You don’t have to have everything figured out. You don’t have to be okay all the time. Just take things one little moment at a time.</p>
+<div class="row" data-f="1,0,2"></div>
+<svg class="float" width="190" height="209" role="img" aria-label="Teddy bear holding a pink rose"><use href="#teddy"/></svg>
+<p class="it">A little hug, until I can give you a real one.</p>
+</section>
+
+<section>
+<h2>A little reminder</h2>
+<div class="cards">
+<p class="glass rv it">You are allowed to rest.</p>
+<p class="glass rv it">You don’t have to be strong every single day.</p>
+<p class="glass rv it">Your feelings are valid.</p>
+<p class="glass rv it">You deserve all the gentle things in life.</p>
+<p class="glass rv it">One difficult day doesn’t define your story.</p>
+<p class="glass rv it">You are more loved than you know.</p>
+</div>
+</section>
+
+<section>
+<h2>A letter just for you</h2>
+<button class="env" id="env" aria-expanded="false" aria-label="Open the letter">
+<svg viewBox="0 0 300 200" width="100%"><rect x="5" y="5" width="290" height="190" rx="14" fill="#fbe3e8"/><path d="M5 190L150 90l145 100" fill="#f8d5dd" stroke="#fff" stroke-width="3"/><path d="M8 10l142 112L292 10" fill="#fff0f3" stroke="#e9aabb" stroke-width="2"/><circle cx="150" cy="120" r="27" fill="#b9506e"/><text x="150" y="131" text-anchor="middle" font-size="30" fill="#ffe3ea">♡</text></svg>
+<span class="it">Tap the seal to open</span>
+</button>
+<div id="letter">
+<p>Hey, beautiful soul,</p>
+<p>I know things might not feel easy right now, and I wish I could make every difficult moment disappear.</p>
+<p>But I want you to remember something: you don’t have to face everything alone.</p>
+<p>You don’t need to explain every feeling, pretend to be happy, or find the right words.</p>
+<p>Take your time. Rest when you need to. Cry if you need to. Be gentle with yourself.</p>
+<p>I’ll be cheering for you through the good days and the difficult ones.</p>
+<p>I hope life becomes a little softer, your heart feels a little lighter, and beautiful moments find their way back to you.</p>
+<p>Until then, remember that someone is always rooting for you.</p>
+<p>With all the warmth in the world ♡</p>
+</div>
+</section>
+
+<section>
+<h2>A garden that blooms for you</h2>
+<p>Touch a flower. Each one is keeping a few words for you.</p>
+<div id="garden"></div>
+<p class="msg it" id="gmsg" aria-live="polite"></p>
+</section>
+
+<section>
+<h2>Your little happy corner</h2>
+<div class="row" style="gap:12px"><button id="hug">I Need a Hug ♡</button><button id="rem">Remind Me</button></div>
+<svg id="bear" width="150" height="165" aria-hidden="true"><use href="#teddy"/></svg>
+<p class="msg it" id="cmsg" aria-live="polite"></p>
+<div class="glass float" style="padding:30px"><p>✦ A little wish ✦</p><p class="it">I hope tomorrow is kinder to you.</p><div class="row" data-f="5,0,5"></div></div>
+</section>
+
+<section>
+<div class="row" data-f="2,3,0,4,1"></div>
+<h1>Until the Flowers Bloom Again ♡</h1>
+<p>Whatever tomorrow brings, I hope you remember how special you are. Take your time, beautiful. Better days don’t need to be rushed.</p>
+<em>I’m always on your side. Through every season, every mood, and every little chapter.</em>
+<button id="smile">Send Me a Little Smile ♡</button>
+<p class="msg it" id="smsg" aria-live="polite"></p>
+</section>
+<footer></footer>
+</main>
+
+<div id="player" class="glass">
+<button id="play">Play</button>
+<div><span>A Soft Place to Rest</span><progress id="bar" max="1" value="0" aria-label="Song progress"></progress></div>
+<span id="viz" aria-hidden="true"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.1s"></i></span>
+<input id="vol" type="range" min="0" max="1" step=".05" value=".5" aria-label="Volume">
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const ring=(n,rx,ry,d,c)=>Array.from({length:n},(_,i)=>`<ellipse cx="50" cy="${50-d}" rx="${rx}" ry="${ry}" fill="${c}" stroke="#fff" transform="rotate(${i*360/n} 50 50)"/>`).join('');
+const heads=[
+ ring(7,15,17,15,'#f2a7ba')+ring(5,11,12,8,'#e88aa3')+'<circle cx="50" cy="50" r="9" fill="#c85f7d"/>', // rose
+ '<path d="M22 28l15 13 13-23 13 23 15-13q8 52-28 52T22 28z" fill="#f29cae"/>', // tulip
+ ring(10,14,19,16,'#f8c6d4')+ring(8,10,13,10,'#fbdbe3')+ring(6,7,9,5,'#ffd9c2'), // peony
+ [[50,28],[30,40],[70,40],[50,50],[35,63],[65,63]].map(([x,y])=>`<g transform="translate(${x-20} ${y-20}) scale(.4)">${ring(4,17,19,17,'#b9a8e6')}<circle cx="50" cy="50" r="7" fill="#fff"/></g>`).join(''), // hydrangea
+ ring(6,11,28,22,'#ffc9b5')+'<circle cx="50" cy="50" r="8" fill="#f3b13f"/>', // lily
+ ring(13,6,21,22,'#fffdf8')+'<circle cx="50" cy="50" r="12" fill="#f6c453"/>' // daisy
+];
+const flower=i=>`<svg viewBox="0 0 100 150" aria-hidden="true"><path d="M50 60v88M50 120q-28-2-30-24 28 0 30 24m0-8q28-2 30-24-28 0-30 24" stroke="#7fa37c" stroke-width="3" fill="#a9c3a6"/>${heads[i]}</svg>`;
+document.querySelectorAll('[data-f]').forEach(e=>e.innerHTML=e.dataset.f.split(',').map(i=>flower(+i)).join(''));
+
+function petals(n,x){for(let i=0;i<n;i++){const p=document.createElement('i');p.className='fly p';const s=8+Math.random()*10;
+ p.style.cssText=`left:${x??Math.random()*100}vw;width:${s}px;height:${s}px;background:${['#f2a7ba','#f8c6d4','#ffd9c2','#d9ccf0'][i%4]};animation-duration:${5+Math.random()*6}s;animation-delay:${Math.random()*1.5}s`;
+ document.body.append(p);p.onanimationend=()=>p.remove();}}
+petals(14);setInterval(()=>document.hidden||petals(2),2500);
+for(let i=0;i<10;i++){const g=document.createElement('i');g.className='fly glow';g.style.cssText=`left:${Math.random()*95}vw;top:${Math.random()*90}vh;animation-delay:-${i*.4}s`;document.body.append(g);}
+['#b9a8e6','#f29cae','#ffc9a8'].forEach((c,i)=>document.body.insertAdjacentHTML('beforeend',`<svg class="fly b" viewBox="0 0 40 40" style="left:${5+i*8}vw;top:${20+i*25}vh;animation-delay:-${i*5}s" aria-hidden="true"><path fill="${c}" d="M20 20C5-2-5 14 8 21-3 34 14 42 20 22 26 42 43 34 32 21 45 14 35-2 20 20z"/></svg>`));
+
+$('enter').onclick=()=>{$('open').classList.add('gone');petals(40);scrollTo(0,0);play(true);};
+$('env').onclick=()=>{$('env').style.display='none';$('letter').classList.add('on');petals(16);};
+
+[['rose','You are cherished, exactly as you are.'],['tulip','Small steps still count.'],['peony','There’s no rush to feel better.'],['hydrangea','Your heart deserves kindness, from you too.'],['lily','Breathe. This moment can be a quiet one.'],['daisy','Someone is glad you exist.']].forEach(([name,text],i)=>{
+ const b=document.createElement('button');b.className='rv';b.setAttribute('aria-label','Bloom the '+name);b.innerHTML=flower(i);
+ const say=()=>$('gmsg').textContent=text;
+ b.onmouseenter=say;b.onclick=e=>{say();b.classList.toggle('bloom');petals(8,b.getBoundingClientRect().left/innerWidth*100);};
+ $('garden').append(b);});
+
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.2});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.15+'s';io.observe(e);});
+
+$('hug').onclick=()=>{$('cmsg').textContent='Sending you the warmest hug. Hold onto it for a little while.';$('bear').animate([{scale:1},{scale:1.35},{scale:1.25,rotate:'-5deg'},{scale:1.35,rotate:'5deg'},{scale:1}],{duration:2200,easing:'ease-in-out'});petals(14);};
+const notes=['It’s okay to do less today.','You are not a burden.','A hard day is not a failure.','Drink some water, sweet one.','You don’t owe anyone a smile.','I’m on your side.'];let n=-1;
+$('rem').onclick=()=>{n=(n+1+Math.floor(Math.random()*(notes.length-1)))%notes.length;$('cmsg').textContent=notes[n];};
+$('smile').onclick=()=>{$('smsg').textContent='That’s all. Just wanted to remind you that you’re special. ♡';petals(50);};
+
+/* Plays song.mp3 if it sits beside this file; otherwise a soft built-in melody. */
+const song=new Audio('song.mp3');song.loop=true;song.volume=.5;
+let noFile=false,ctx,gain,timer,step=0,on=false;
+song.onerror=()=>{noFile=true;if(on){synth();}};
+const tune=[523,659,784,659,587,698,880,698,494,587,784,587,523,659,1047,784];
+function note(){const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=tune[step%16];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(g).connect(gain);o.start(t);o.stop(t+1.7);$('bar').value=(step%16+1)/16;step++;}
+function synth(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.connect(ctx.destination);}ctx.resume();gain.gain.value=$('vol').value;clearInterval(timer);timer=setInterval(note,650);note();}
+function ui(){$('play').textContent=on?'Pause':'Play';$('player').classList.toggle('playing',on);}
+function play(v){on=v;ui();if(!v){song.pause();clearInterval(timer);return;}
+ if(noFile)synth();else song.play().catch(()=>{if(!noFile&&song.error===null){on=false;ui();}});}
+$('play').onclick=()=>play(!on);
+$('vol').oninput=e=>{song.volume=e.target.value;if(gain)gain.gain.value=e.target.value;};
+song.ontimeupdate=()=>$('bar').value=song.currentTime/song.duration||0;
+</script>
+</body>
+</html>
